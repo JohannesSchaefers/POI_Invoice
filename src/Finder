@@ -1,0 +1,29 @@
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.text.PDFTextStripper;
+import org.apache.pdfbox.Loader;
+import java.io.File;
+
+public class POI_Invoice {
+    public static void main(String[] args) throws Exception {
+        String pdfFile = "AB.pdf";
+        PDDocument document = Loader.loadPDF(new File(pdfFile));
+        PDFTextStripper pdfStripper = new PDFTextStripper();
+        String text = pdfStripper.getText(document);
+        document.close();
+
+        String number = "201,96";
+        int index = text.lastIndexOf(number); // Uses last occurrence
+        if (index > 0) {
+            int start = index - 30 >= 0 ? index - 30 : 0;
+            String preceding = text.substring(start, index).trim();
+            System.out.println("'" + number + "' (last) is preceded by: " + preceding);
+        } else {
+            System.out.println("Number not found in the PDF.");
+        }
+    }
+}
+
+
+G:\Management\RechnungenOUT\2025\Neuer Ordner>java -jar POI_Invoice.jar
+2025-08-23T21:09:04.056Z main ERROR Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+'201,96' (last) is preceded by: 0,00 ?Shipping and Handling
